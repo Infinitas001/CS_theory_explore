@@ -42,3 +42,11 @@ class LookupTests(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn("--list", result.stderr)
             self.assertFalse(result.stdout)
+
+    def test_disjoint(self):
+        result = lookup("--disjoint", "--u", "6", "--fill", ".65")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("0.068285584", result.stdout)
+        self.assertIn("-0.051277471", result.stdout)
+        self.assertEqual(lookup("--disjoint", "--frequencies").returncode, 2)
+        self.assertEqual(lookup("--disjoint", "--lattice", "prism").returncode, 2)

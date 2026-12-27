@@ -14,6 +14,8 @@
 | 第三轮 150 个配对算例和 45 个团簇记录的独立实现 | `python -m checks.crosscheck` | 约 1–3 分钟 |
 | 另一种基底的第四轮变号反例 | `python -m checks.spectral` | 数秒 |
 | 围绕变号反例做 27 点扰动复核 | `python -m checks.sensitivity` | 数秒，CSV 写到标准输出 |
+| 两条分离键的对照 | `python -m checks.disjoint` 或追加 `--nodes 128` | 约 2–5 分钟，CSV 写到标准输出 |
+| 外加配对场和独立的虚频求和 | `python -m checks.field` | 约 1 分钟，CSV 写到标准输出 |
 | 重读拉曼与冷原子数据，重做小团簇外推 | `python -m checks.literature` | 数秒 |
 | 重跑原程序的某一轮 | `python -m checks.reproduce --round 02` | 约 1–8 分钟，也可选 01、03 |
 | 原三轮全量，逐字节核对 CSV 并重绘 | `python -m checks.reproduce --exact --plots` | 本次连续约 9 分钟 |
@@ -37,6 +39,7 @@
 | 独立精确对角化 | 新基底逐条核验 150 组 $C,B,C-B$ 上三角元，最大绝对差小于 $7.61\times10^{-12}$。使用原 $\mu$ 时，45 组 $V_{\min},R_{\max}$ 最大差分别小于 $3.47\times10^{-13},3.15\times10^{-12}$ | [复核与对照](crosscheck.txt) |
 | 第四轮 | 96 节点两次运行 4 张表和图逐字节相同。128 节点再算，频率表中 $\Delta_F$ 的最大差小于 $1.01\times10^{-13}/t$ | [网格与残差](04.txt) · [另算长频率尾](spectral.txt) · [文献核验](literature.txt) |
 | 事后选择的邻近参数 | 在 27 点中有 18 点保留三极点排除判据。两种基底所得的前三点修正与一阶矩相差都小于 $6\times10^{-14}$，取 $t=1$ | [逐点输出](sensitivity.csv) · [计算](../checks/sensitivity.py) |
+| 分离键 | 两个源的高频矩相同。四格点 43/150、六格点环 4/15 的相互作用点有异号静态修正。两套积分网格判断相同，另用配对场和虚频求和复核 4 个符号 | [证明](../rounds/04/disjoint.md) · [全部点](disjoint.csv) · [外场结果](field.csv) |
 
 前三轮每轮保存一次全量控制台输出，重放时三份日志相同。第四轮日志摘录去掉了本机路径。新图、标注的试验与原始文件的来源见[会话索引](../archive/README.md)。
 
@@ -95,7 +98,9 @@ $$
 
 [扰动表](sensitivity.csv)的键为 `U,T,fill`，体系固定为四格点 $d$ 波。`d_l0,d_l1,d_l2` 为差响应实部，`m1` 为高频矩。`same_pattern=1` 表示负、正、负、正的符号组合。`minimax_floor` 为式 (7) 中至多三个极点时的最大绝对误差下界。该列为 0 只说明这一论证没有给出正的下界。`method_diff_delta,method_diff_m1` 为两种算法的最大绝对差。
 
-`python -m hubbard --lattice ring --source cos` 查询环上的已存数据。`--frequencies` 追加前 17 个虚频，变号算例还会显示长表中的第 69、70、4096 项。入口只读第四轮主表和长表，无插值，不读取补充扫描数据。通过 `--list` 查看各几何下可用的源和参数。
+[分离键表](disjoint.csv)沿用主表中四格点和六格点环单键的 `lattice,U,T,fill`。每行含同号与异号两个源，以 `_plus` 和 `_minus` 区分。`cross_delta` 是静态修正差的一半。`opposite` 表示二者绝对值均超过 $10^{-9}/t$ 且异号。[配对场表](field.csv)以格点数 `L`、相对符号 `sign` 标识两组例子，固定 $U/t=6,\ k_BT/t=0.125$。`change_Richardson` 为外推差，`bubble_256` 只含前 256 个正费米频率及对应的负频率，`delta_truncated` 未加尾和，误差估计见[推导](../rounds/04/disjoint.md)。[测试](../checks/test_disjoint.py)会另算四格点例子并与表中计算交叉核对。
+
+`python -m hubbard --lattice ring --source cos` 查询环上的已存数据。`--frequencies` 追加前 17 个虚频，变号算例还会显示长表中的第 69、70、4096 项。单独用 `--disjoint` 查询两条分离键的静态量。入口只读已存表格，无插值。通过 `--list` 查看各几何下可用的源和参数。
 
 ### 快速定位
 

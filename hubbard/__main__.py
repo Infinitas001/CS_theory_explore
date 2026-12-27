@@ -5,7 +5,8 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-TABLES = Path(__file__).resolve().parents[1] / "rounds" / "04"
+ROOT = Path(__file__).resolve().parents[1]
+TABLES = ROOT / "rounds" / "04"
 TAIL = ("square", 12.0, 0.125, 0.65)
 
 
@@ -26,6 +27,17 @@ def show_grid(data):
         for key, label in (("U", "U/t"), ("T", "kBT/t"), ("fill", "n")):
             values = sorted({r[key] for r in subset}, key=float)
             print(f"  {label} = {', '.join(values)}")
+    print("square 和 ring 还可以用 --disjoint 比较两条对边的同号和异号组合。")
+
+
+def opposite_bonds(selected):
+    """Reshape one row of the static control to the main table's layout."""
+    for row in read_table(ROOT / "verification" / "disjoint.csv"):
+        if point(row) == selected:
+            for sign in ("plus", "minus"):
+                columns = ("m1_normal", "chi", "bubble", "delta")
+                yield {"source": sign, **{k: row[f"{k}_{sign}"] for k in columns}}
+            return
 
 
 def show_frequencies(selected, sources):
@@ -55,17 +67,29 @@ def main(argv=None):
     parser.add_argument("--temperature", type=float, default=0.125, help="kBT/t，默认 0.125")
     parser.add_argument("--fill", type=float, default=0.85, help="每站平均占据数，默认 0.85")
     parser.add_argument("--frequencies", action="store_true", help="追加虚频数据")
+    parser.add_argument("--disjoint", action="store_true", help="查两条不相交键的静态对照")
     args = parser.parse_args(argv)
     if args.list:
         show_grid(data)
         return
     selected = (args.lattice, args.u, args.temperature, args.fill)
-    rows = [r for r in data if point(r) == selected and (not args.source or r["source"] == args.source)]
+    if args.disjoint:
+        if args.frequencies or args.source:
+            parser.error(
+                "--disjoint 只提供同号和异号两行静态数据，不能与 --frequencies 或 --source 合用。"
+            )
+        rows = list(opposite_bonds(selected))
+    else:
+        rows = [
+            r for r in data if point(r) == selected and (not args.source or r["source"] == args.source)
+        ]
     if not rows:
-        parser.error("主表没有该参数和源的组合。请用 --list 查看已有网格。")
+        parser.error("没有该参数和源的组合。请用 --list 查看已有网格。")
     print(
         f"第四轮归档 · {args.lattice}   U/t={args.u:g}   kBT/t={args.temperature:g}   n={args.fill:g}"
     )
+    if args.disjoint:
+        print("两条对边上的配对源等幅叠加，plus 表示同号，minus 表示异号。")
     print("source         M1/t            t χ            t B         t δ")
     for row in rows:
         fields = ("m1_normal", "chi", "bubble", "delta")
