@@ -1,0 +1,53 @@
+Gauss-Legendre nodes: 96
+square U=0.0 ready
+square U=0.05 ready
+square U=0.1 ready
+square U=0.5 ready
+square U=1.0 ready
+square U=2.0 ready
+square U=4.0 ready
+square U=5.0 ready
+square U=6.0 ready
+square U=8.0 ready
+square U=12.0 ready
+ring U=0.0 ready
+ring U=2.0 ready
+ring U=4.0 ready
+ring U=6.0 ready
+ring U=8.0 ready
+ring U=12.0 ready
+prism U=4.0 ready
+prism U=12.0 ready
+matrix vs normal 1.163513729807164e-12
+direct vs normal 1.0125233984581428e-13
+Eq.22 4.948819132266635e-14
+539 source rows, 9163 frequency rows
+bond_bounds.csv byte-identical
+frequencies.csv byte-identical
+moments.csv byte-identical
+tail.csv byte-identical
+
+Gauss-Legendre nodes: 128
+square U=0.0 ready
+square U=0.05 ready
+square U=0.1 ready
+square U=0.5 ready
+square U=1.0 ready
+square U=2.0 ready
+square U=4.0 ready
+square U=5.0 ready
+square U=6.0 ready
+square U=8.0 ready
+square U=12.0 ready
+ring U=0.0 ready
+ring U=2.0 ready
+ring U=4.0 ready
+ring U=6.0 ready
+ring U=8.0 ready
+ring U=12.0 ready
+prism U=4.0 ready
+prism U=12.0 ready
+matrix vs normal 2.582822844487964e-12
+direct vs normal 1.0125233984581428e-13
+Eq.22 1.0325074129013956e-13
+539 source rows, 9163 frequency rows

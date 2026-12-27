@@ -1,0 +1,106 @@
+[
+  {
+    "turn": "T01",
+    "title": "从配对与相位刚度到材料逆向设计",
+    "question_summary": "已知基本定律能否解释、设计常压室温超导体？是否需要暴力搜索，是否存在普适温度上限？",
+    "answer": "T01.md",
+    "source_sha256": "bfc0e8674680241465f9efab798cd35699591339402b46df819e94f6e04e2e9b",
+    "archive_sha256": "e5f40c19c50fb47bfa644c4005c449c5a5f122ef389d91e3414f6d8c717914bc",
+    "citations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "attachments": {},
+    "images": []
+  },
+  {
+    "turn": "T02",
+    "title": "从寻找材料转向解释现有高温超导体",
+    "question_summary": "回到已发现的高温超导材料。为什么尚无类似 BCS 的解释框架，理论受限于工具还是观察角度？",
+    "answer": null
+  },
+  {
+    "turn": "T03",
+    "title": "从配对函数到可区分的理论预测",
+    "question_summary": "继续追问现有材料背后的统一描述。",
+    "answer": "T03.md",
+    "source_sha256": "57184e7a71848ab288dd0aa5794db4fef6f1bb3318bc4a2897f27c48973fad34",
+    "archive_sha256": "90048f92517c6ce1dc71c862f1222263419579099fdb9bd96d2d5945c98ea969",
+    "citations": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "attachments": {},
+    "images": []
+  },
+  {
+    "turn": "T04",
+    "title": "第一轮 · 静态通道、动力学与自能",
+    "question_summary": "以可持续更新的研究笔记记录假设、困难、计算、验证与修正，开始第一轮研究。",
+    "answer": "T04.md",
+    "source_sha256": "c6e5488ce6744d81764e62f25aa80e10b8fac6ccb915a55c5edbc49da9af3162",
+    "archive_sha256": "4541ef3fa9cdbf806475c04ee7217588d3619f6e22b57b604f0aa0a22c73da4b",
+    "citations": [
+      0
+    ],
+    "attachments": {
+      "2": "high_Tc_notebook.md",
+      "3": "verify_pairing.py"
+    },
+    "images": [
+      4
+    ]
+  },
+  {
+    "turn": "T05",
+    "title": "第二轮 · 动量与能量的关联",
+    "question_summary": "在第一轮的基础上继续检验和发展理论。",
+    "answer": "T05.md",
+    "source_sha256": "3291d2335926b63ab2f1e5eddb270c920fb502530f9fcfb25313526694074928",
+    "archive_sha256": "bd32f7e0f7a3f5aba956e4a4ee01300d0a53c13d34377cbf69c73dbde1eccbaf",
+    "citations": [
+      0
+    ],
+    "attachments": {
+      "2": "high_Tc_notebook_02.md",
+      "4": "pairing_round2.py",
+      "5": "round2_transfer.csv",
+      "6": "round2_results.png"
+    },
+    "images": [
+      7
+    ]
+  },
+  {
+    "turn": "T06",
+    "title": "第三轮 · 谱矩、自能与局域占据",
+    "question_summary": "继续研究。主动寻找反例并及时修正错误。",
+    "answer": "T06.md",
+    "source_sha256": "fd0cd58f7f90c14e05fcaf8d1ffbeef5fe9d9e2c470dd21507028c23bbe2ef25",
+    "archive_sha256": "91135d475e8475f69cd1e45ef7701243c196d9731742bae921176fbb3d8e78c6",
+    "citations": [
+      0
+    ],
+    "attachments": {
+      "2": "high_Tc_notebook_03.md",
+      "3": "high_Tc_round3.zip",
+      "5": "pairing_round3.py"
+    },
+    "images": [
+      6
+    ]
+  }
+]

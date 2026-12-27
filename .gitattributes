@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+# Preserve the byte streams of the imported notebooks and their embedded code.
+rounds/0[123]/*.md -text whitespace=-blank-at-eol
+rounds/0[123]/*.py -text whitespace=-blank-at-eol
+rounds/0[123]/*.csv -text whitespace=cr-at-eol
