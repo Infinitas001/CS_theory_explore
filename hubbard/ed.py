@@ -84,7 +84,7 @@ class Hubbard:
         In an incompressible cluster <N>/L can round to 1 over a range of mu.
         Drop neutral sectors before summing, and compare in logarithms.
         """
-        if filling == 1 and self.name != "prism":
+        if filling == 1 and self.name in ("square", "ring"):
             return self.u / 2  # bipartite particle-hole symmetry
         deviation = np.arange(2 * self.n + 1) - filling * self.n
         log_z = np.array(
