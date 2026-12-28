@@ -29,22 +29,25 @@ def correlations(model, prob, form):
     """
     if not np.allclose(form, form.T) or np.any(np.diag(form)) or not np.isrealobj(form):
         raise ValueError("Use a real symmetric off-site singlet source")
-    x = y = single = spin_number = 0.0
+    x = y = 0.0
+    single = np.zeros(model.n)
+    occupancy = np.zeros(model.n)
     for hi, _, source, target in model.transitions():
         density = (source.vectors * prob[hi]) @ source.vectors.T
-        spin_number += hi[0] * prob[hi].sum()
         basis = np.asarray(source.states)
+        occupancy += ((basis >> np.arange(model.n)[:, None]) & 1) @ density.diagonal()
         for i, orbital in enumerate(form):
             if not orbital.any():
                 continue
             a = orbital_annihilator(source, target, orbital)
             # Diagonal of rho a^dagger a, before inserting local number operators.
             diag = (a.T @ a).multiply(density).sum(axis=1).A1
-            single += diag.sum()
+            single[i] += diag.sum()
             x += ((basis >> i) & 1) @ diag
             y += ((basis >> (model.n + i)) & 1) @ diag
-    p = spin_number / model.n
-    return 1.5 * (x - y), 0.5 * (x + y) - p * single
+    # The disconnected part is site by site. Using a global mean in place
+    # of <n_i,up> fails on inhomogeneous graphs even if the total n is one.
+    return 1.5 * (x - y), 0.5 * (x + y) - occupancy @ single
 
 
 def bond(model, i=0, j=1):
