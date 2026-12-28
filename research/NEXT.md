@@ -1,6 +1,10 @@
 # 从这里接着研究
 
-**最新进度 · 2026-12-27 · 第四轮已复算。下一轮尚未开始。**
+**最新进度 · 2026-12-28 · 第五轮已完成，第六轮进行中。**
+
+先读[第五轮概览](../rounds/05/README.md)、[热平衡推导](../rounds/05/thermal.md)、[键的几何](../rounds/05/geometry.md)和[第六轮方案](../rounds/06/PLAN.md)。运行 `python -S -m hubbard.report --case H05` 与 `python -m unittest discover -v`。下面保留之前第四轮给第五轮的建议，用于核对原先约定。建议网格已经使用，不能再算未见数据。
+
+## 旧交接 · 第四轮结束时
 
 [项目首页](../README.md) · [证据与修订](README.md) · [笔记 04](../rounds/04/README.md) · [实验对照](../experiments/README.md) · [复算手册](../verification/README.md)
 

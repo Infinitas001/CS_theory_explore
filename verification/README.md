@@ -2,6 +2,8 @@
 
 [项目首页](../README.md) · [研究结论](../research/README.md) · [归档规则](../archive/README.md) · [实验数据](../experiments/README.md)
 
+第五轮的正常态冻结输入、独立参照、误差证书和后续数值压力测试见[第五轮复算与字段](round5.md)。
+
 ## 先选验证深度
 
 在仓库根目录运行。参考环境是 Linux、CPython 3.12.14、NumPy 2.3.5、SciPy 1.17.0、Matplotlib 3.10.8。原笔记中另有当时的环境记录。使用 Python 3.12 虚拟环境，安装 `python -m pip install -r requirements.txt`。查表和核对原件只依赖 Python 标准库。
